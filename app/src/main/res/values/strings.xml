@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Ekran Çevirmen</string>
+    <string name="tagline">Translates foreign subtitles in mobile games and videos instantly, right on your device.</string>
+
+    <string name="source_lang">GAME / VIDEO LANGUAGE</string>
+    <string name="target_lang">TRANSLATE TO</string>
+    <string name="mode_title">WHAT TO TRANSLATE?</string>
+    <string name="mode_subtitles">Subtitles only (bottom of the screen)</string>
+    <string name="mode_all">All text on screen (menus included)</string>
+
+    <string name="start">Start translating</string>
+    <string name="stop">Stop translating</string>
+    <string name="status_ready">Ready. Press start, then open your game or video.</string>
+    <string name="status_running">Translating. You can stop it from the notification.</string>
+    <string name="status_downloading">Downloading the language pack (only the first time)…</string>
+    <string name="status_download_failed">Could not download the language pack. Check your internet connection. %1$s</string>
+    <string name="same_lang_warning">The game language and the translation language are the same.</string>
+    <string name="capture_denied">Screen reading was not allowed, so nothing will be translated.</string>
+
+    <string name="privacy_title">Your privacy</string>
+    <string name="privacy_body">• Everything happens on your device. Screen images are never sent anywhere, saved or stored: each frame is read and discarded immediately.\n• Text recognition and translation work offline. The internet is only used to download the language pack once.\n• The app cannot see your gallery, camera, files or messages. It only sees what is on the screen while translation is on.\n• Tip: on Android 14 and later, choose “A single app” and share only your game.\n• Ekran Çevirmen is open source: anyone can check the code.</string>
+    <string name="privacy_link">Read the privacy policy</string>
+
+    <string name="howto_title">How to use</string>
+    <string name="howto_body">1. Choose the language of the game and the language you want.\n2. Press “Start translating” and allow the requested permissions.\n3. Open your game or video. Translations appear just above the original subtitles.\n4. To stop, use “Stop” in the notification or come back here.</string>
+
+    <string name="developer">Developed by Engin BİÇEN</string>
+    <string name="source_code">Source code on GitHub</string>
+
+    <string name="overlay_perm_title">Allow showing translations</string>
+    <string name="overlay_perm_body">To show translations on top of your game, Ekran Çevirmen needs the “Display over other apps” permission. On the next screen, find Ekran Çevirmen and turn it on, then come back and press start again.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="capture_explain_title">Allow screen reading</string>
+    <string name="capture_explain_body">Android will now ask whether Ekran Çevirmen may see your screen. This is needed to read the subtitles.\n\nScreen images stay on your device and are deleted right after reading. Nothing is recorded or sent.\n\nTip: if you see the option, choose “A single app” and pick your game. Then your notifications and other apps stay private.</string>
+    <string name="continue_">Continue</string>
+
+    <string name="notif_channel">Translation status</string>
+    <string name="notif_title">Ekran Çevirmen is translating</string>
+    <string name="notif_text">Screen images are processed on your device and never saved.</string>
+    <string name="notif_stop">Stop</string>
+</resources>

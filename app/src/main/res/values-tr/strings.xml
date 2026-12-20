@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Mobil oyunlardaki ve videolardaki yabancı altyazıları cihazının içinde, anında çevirir.</string>
+
+    <string name="source_lang">OYUNUN / VİDEONUN DİLİ</string>
+    <string name="target_lang">ÇEVİRİ DİLİ</string>
+    <string name="mode_title">NE ÇEVRİLSİN?</string>
+    <string name="mode_subtitles">Sadece altyazılar (ekranın altı)</string>
+    <string name="mode_all">Ekrandaki bütün yazılar (menüler dahil)</string>
+
+    <string name="start">Çeviriyi başlat</string>
+    <string name="stop">Çeviriyi durdur</string>
+    <string name="status_ready">Hazır. Başlat\'a bas, sonra oyununu ya da videonu aç.</string>
+    <string name="status_running">Çeviri açık. Bildirimden durdurabilirsin.</string>
+    <string name="status_downloading">Dil paketi indiriliyor (yalnızca ilk seferde)…</string>
+    <string name="status_download_failed">Dil paketi indirilemedi. İnternet bağlantını kontrol et. %1$s</string>
+    <string name="same_lang_warning">Oyunun dili ile çeviri dili aynı.</string>
+    <string name="capture_denied">Ekran okumaya izin verilmedi, bu yüzden çeviri yapılamaz.</string>
+
+    <string name="privacy_title">Gizliliğin</string>
+    <string name="privacy_body">• Her şey cihazının içinde olur. Ekran görüntüleri hiçbir yere gönderilmez, kaydedilmez, saklanmaz: her kare okunur ve hemen silinir.\n• Yazı tanıma ve çeviri internetsiz çalışır. İnternet yalnızca dil paketini bir kez indirmek için kullanılır.\n• Uygulama galerini, kameranı, dosyalarını ya da mesajlarını göremez. Sadece çeviri açıkken ekranda görüneni görür.\n• İpucu: Android 14 ve sonrasında “Tek bir uygulama”yı seç ve sadece oyununu paylaş.\n• Ekran Çevirmen açık kaynaklıdır: kodunu herkes inceleyebilir.</string>
+    <string name="privacy_link">Gizlilik politikasını oku</string>
+
+    <string name="howto_title">Nasıl kullanılır?</string>
+    <string name="howto_body">1. Oyunun dilini ve çevirmek istediğin dili seç.\n2. “Çeviriyi başlat”a bas ve istenen izinleri ver.\n3. Oyununu ya da videonu aç. Çeviriler orijinal altyazının hemen üstünde görünür.\n4. Durdurmak için bildirimdeki “Durdur”a bas ya da buraya geri dön.</string>
+
+    <string name="developer">Geliştirici: Engin BİÇEN</string>
+    <string name="source_code">GitHub\'da kaynak kodu</string>
+
+    <string name="overlay_perm_title">Çevirileri gösterme izni</string>
+    <string name="overlay_perm_body">Çevirileri oyununun üstünde gösterebilmek için Ekran Çevirmen\'in “Diğer uygulamaların üzerinde göster” iznine ihtiyacı var. Açılacak ekranda Ekran Çevirmen\'i bulup izni aç, sonra buraya dönüp tekrar başlat\'a bas.</string>
+    <string name="open_settings">Ayarları aç</string>
+    <string name="cancel">Vazgeç</string>
+
+    <string name="capture_explain_title">Ekran okuma izni</string>
+    <string name="capture_explain_body">Android şimdi Ekran Çevirmen\'in ekranını görüp göremeyeceğini soracak. Bu, altyazıları okuyabilmek için gerekli.\n\nEkran görüntüleri cihazında kalır ve okunduktan hemen sonra silinir. Hiçbir şey kaydedilmez ya da gönderilmez.\n\nİpucu: Seçenek çıkarsa “Tek bir uygulama”yı seçip oyununu işaretle. Böylece bildirimlerin ve diğer uygulamaların gizli kalır.</string>
+    <string name="continue_">Devam et</string>
+
+    <string name="notif_channel">Çeviri durumu</string>
+    <string name="notif_title">Ekran Çevirmen çeviriyor</string>
+    <string name="notif_text">Ekran görüntüleri cihazında işlenir, asla kaydedilmez.</string>
+    <string name="notif_stop">Durdur</string>
+</resources>
