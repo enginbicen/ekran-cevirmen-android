@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="0.6" stop-color="#121A33"/><stop offset="1" stop-color="#1B1035"/></linearGradient>
+ <linearGradient id="v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F8CFF"/><stop offset="1" stop-color="#A66BFF"/></linearGradient>
+ <linearGradient id="sahne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA7D6"/><stop offset="0.55" stop-color="#2D6E8E"/><stop offset="1" stop-color="#16243F"/></linearGradient>
+ <clipPath id="ek"><rect x="676" y="58" width="196" height="392" rx="18"/></clipPath>
+</defs>
+<rect width="1024" height="500" fill="url(#bg)"/>
+<circle cx="775" cy="250" r="260" fill="#4F8CFF" fill-opacity="0.10"/>
+<g font-family="DejaVu Sans, sans-serif">
+ <rect x="56" y="88" width="215" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.08"/>
+ <circle cx="76" cy="104" r="5" fill="#34C759"/>
+ <text x="90" y="110" font-size="15" font-weight="700" fill="#C9D1E3">On-device · Offline</text>
+ <text x="54" y="190" font-size="62" font-weight="800" fill="#FFFFFF">Screen</text>
+ <text x="54" y="258" font-size="62" font-weight="800" fill="url(#v)">Translator</text>
+ <text x="56" y="306" font-size="21" fill="#B8C1D6">Translates foreign subtitles in</text>
+ <text x="56" y="335" font-size="21" fill="#B8C1D6">mobile games, instantly.</text>
+ <g font-size="15" font-weight="700" fill="#E8EAED">
+  <rect x="56" y="362" width="72" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.07"/><text x="72" y="383">Free</text>
+  <rect x="138" y="362" width="92" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.07"/><text x="154" y="383">No ads</text>
+  <rect x="240" y="362" width="102" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.07"/><text x="256" y="383">Private</text>
+ </g>
+ <text x="56" y="440" font-size="14" fill="#7F8AA3">Ekran Çevirmen · by Engin BİÇEN · Open source</text>
+</g>
+<rect x="666" y="46" width="216" height="416" rx="28" fill="#05070D" stroke="#2A3150" stroke-width="2"/>
+<g clip-path="url(#ek)">
+ <rect x="676" y="58" width="196" height="392" fill="url(#sahne)"/>
+ <circle cx="820" cy="120" r="26" fill="#FFE9A8" fill-opacity="0.9"/>
+ <path d="M676 300 L730 250 L780 285 L830 235 L872 270 V450 H676Z" fill="#1E3B5C"/>
+ <path d="M676 340 L740 315 L800 335 L872 310 V450 H676Z" fill="#132640"/>
+ <circle cx="745" cy="300" r="10" fill="#0B1424"/><path d="M732 312 h26 l5 50 h-36z" fill="#0B1424"/>
+ <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+  <rect x="686" y="364" width="176" height="34" rx="6" fill="#000000" fill-opacity="0.82"/>
+  <text x="774" y="386" font-size="12.5" font-weight="700" fill="#FFFFFF">Listen, I don&apos;t want trouble.</text>
+  <text x="774" y="418" font-size="11" fill="#FFFFFF" fill-opacity="0.75">Escucha, no quiero problemas.</text>
+ </g>
+</g>
+<rect x="744" y="54" width="60" height="6" rx="3" fill="#1D2238"/>
+</svg>

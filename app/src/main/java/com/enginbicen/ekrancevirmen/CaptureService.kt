@@ -185,7 +185,11 @@ class CaptureService : Service() {
         katman = AltyaziKatmani(pencereBaglami, pencereYoneticisi).also { it.ekle() }
 
         val mpm = getSystemService(MediaProjectionManager::class.java)
-        val p = mpm.getMediaProjection(kod, veri)
+        val p = mpm.getMediaProjection(kod, veri) ?: run {
+            Log.w(TAG, "Ekran paylaşım izni alınamadı")
+            stopSelf()
+            return
+        }
         projeksiyon = p
         // Android 14+: sanal ekran oluşturmadan önce geri çağrı kaydı zorunlu
         p.registerCallback(object : MediaProjection.Callback() {
