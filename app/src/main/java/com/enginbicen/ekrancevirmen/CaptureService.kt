@@ -55,6 +55,7 @@ class CaptureService : Service() {
         private const val BILDIRIM_ID = 7
         private const val ARALIK_MS = 350L
         private const val TAG = "EkranCevirmen"
+        private const val KALICI_MS = 15_000L
 
         @Volatile
         var calisiyor = false
@@ -271,10 +272,21 @@ class CaptureService : Service() {
             tam.copyPixelsFromBuffer(duzlem.buffer)
 
             val altyazi = ayarlar.mod == Ayarlar.MOD_ALTYAZI
-            ox = if (altyazi) (genislik * 0.04f).toInt() else 0
-            oy = if (altyazi) (yukseklik * 0.55f).toInt() else 0
-            val sag = if (altyazi) (genislik * 0.96f).toInt() else genislik
-            val alt = if (altyazi) (yukseklik * 0.98f).toInt() else yukseklik
+            val yatay = genislik > yukseklik
+            // Yatay (oyun, tam ekran video): alt bant. Dikey (ör. YouTube): video üstte
+            // olabileceği için bütün ekran taranır, altyazı filtresi ayıklar.
+            ox = if (altyazi && yatay) (genislik * 0.04f).toInt() else 0
+            oy = when {
+                altyazi && yatay -> (yukseklik * 0.55f).toInt()
+                altyazi -> (yukseklik * 0.05f).toInt()
+                else -> 0
+            }
+            val sag = if (altyazi && yatay) (genislik * 0.96f).toInt() else genislik
+            val alt = when {
+                altyazi && yatay -> (yukseklik * 0.98f).toInt()
+                altyazi -> (yukseklik * 0.95f).toInt()
+                else -> yukseklik
+            }
             kesit = Bitmap.createBitmap(tam, ox, oy, sag - ox, alt - oy)
             if (kesit !== tam) tam.recycle()
         } finally {
@@ -290,7 +302,7 @@ class CaptureService : Service() {
         mesgul = true
         val t = tanima ?: run { mesgul = false; kesit.recycle(); return }
         t.process(InputImage.fromBitmap(kesit, 0))
-            .addOnSuccessListener(isYurutucu) { metin -> metniIsle(metin, ox, oy) }
+            .addOnSuccessListener(isYurutucu) { metin -> metniIsle(metin, ox, oy, kesit) }
             .addOnFailureListener(isYurutucu) { mesgul = false }
             .addOnCompleteListener(isYurutucu) { kesit.recycle() }
     }
@@ -316,10 +328,63 @@ class CaptureService : Service() {
 
     private class Blok(val metin: String, val kutu: Rect, val satirYuksekligi: Int)
 
-    private fun metniIsle(sonuc: Text, ox: Int, oy: Int) {
+    /** Bir yazının ekranda ilk görüldüğü an (altyazılar kısa sürer, arayüz yazıları kalıcıdır). */
+    private val ilkGorulme = HashMap<String, Long>()
+
+    /**
+     * Yazı bloğu altyazıya benziyor mu?
+     * 1) Yatayda ortalı, 2) en fazla 3 satır,
+     * 3) açık renkli (beyaz/sarı) yazı, koyu ya da karışık zemin. Gazete, kitap ve tabela gibi
+     *    açık zemin üstündeki koyu yazılar elenir.
+     */
+    private fun altyaziGibiMi(b: Text.TextBlock, r: Rect, bmp: Bitmap): Boolean {
+        val g = bmp.width
+        if (b.lines.size > 3) return false
+        if (abs(r.exactCenterX() - g / 2f) > g * 0.12f) return false
+
+        val x0 = r.left.coerceIn(0, bmp.width - 1)
+        val x1 = r.right.coerceIn(x0 + 1, bmp.width)
+        val y0 = r.top.coerceIn(0, bmp.height - 1)
+        val y1 = r.bottom.coerceIn(y0 + 1, bmp.height)
+        val adimX = max(1, (x1 - x0) / 60)
+        val adimY = max(1, (y1 - y0) / 12)
+        val parlakliklar = ArrayList<Int>(800)
+        var y = y0
+        while (y < y1) {
+            var x = x0
+            while (x < x1) {
+                val c = bmp.getPixel(x, y)
+                parlakliklar.add(
+                    (((c shr 16) and 0xFF) * 299 + ((c shr 8) and 0xFF) * 587 + (c and 0xFF) * 114) / 1000
+                )
+                x += adimX
+            }
+            y += adimY
+        }
+        if (parlakliklar.size < 20) return false
+        parlakliklar.sort()
+        val orta = parlakliklar[parlakliklar.size / 2]
+        val ust = parlakliklar[(parlakliklar.size * 95) / 100]
+        return ust >= 195 && orta <= 175
+    }
+
+    private fun metniIsle(sonuc: Text, ox: Int, oy: Int, kesit: Bitmap) {
         val altyazi = ayarlar.mod == Ayarlar.MOD_ALTYAZI
+        val simdi = System.currentTimeMillis()
+        val buKaredekiler = HashSet<String>()
         val bloklar = sonuc.textBlocks.mapNotNull { b ->
             val r = b.boundingBox ?: return@mapNotNull null
+            if (altyazi) {
+                val anahtar = normal(b.text)
+                buKaredekiler.add(anahtar)
+                val ilk = ilkGorulme.getOrPut(anahtar) { simdi }
+                // Kendi çevirimiz filtreye takılmasın; diğerleri altyazıya benzemeli
+                if (!kendiCevirimizMi(b.text)) {
+                    if (!altyaziGibiMi(b, r, kesit)) return@mapNotNull null
+                    // Ekranda çok uzun süre kalan yazı altyazı değildir (başlık, arayüz, tabela)
+                    if (simdi - ilk > KALICI_MS) return@mapNotNull null
+                }
+            }
             val metin = b.lines.joinToString(" ") { it.text }.trim()
             if (metin.isEmpty()) return@mapNotNull null
             Blok(
@@ -329,20 +394,20 @@ class CaptureService : Service() {
             )
         }
 
+        if (altyazi) ilkGorulme.keys.retainAll(buKaredekiler)
+
         // Kendi gösterdiğimiz çeviriler de ekranda görünür: onları ayır
-        val (kendi, yabanci) = bloklar.partition { kendiCevirimizMi(it.metin) }
+        val yabanci = bloklar.filterNot { kendiCevirimizMi(it.metin) }
         val uygun = yabanci.filter { cevrilmeliMi(it.metin, altyazi) }
 
         if (uygun.isEmpty()) {
-            if (kendi.isEmpty()) {
-                bosKareSayaci++
-                if (bosKareSayaci >= 2 && gosterilenler.isNotEmpty()) {
-                    gosterilenler = emptyList()
-                    sonImza = ""
-                    anaHandler.post { katman?.temizle() }
-                }
-            } else {
-                bosKareSayaci = 0
+            // Android'de çeviri orijinalin üstünde durur, orijinal görünür kalır.
+            // Orijinal kaybolduysa (ya da artık altyazı sayılmıyorsa) çeviriyi de kaldır.
+            bosKareSayaci++
+            if (bosKareSayaci >= 2 && gosterilenler.isNotEmpty()) {
+                gosterilenler = emptyList()
+                sonImza = ""
+                anaHandler.post { katman?.temizle() }
             }
             mesgul = false
             return

@@ -28,6 +28,7 @@ Telefonunda oynadığın oyunun ya da izlediğin videonun Türkçesi yok mu? Ekr
 - 🈶 **Japonca, Korece ve Çince oyunları da okur:** Latin alfabeli dillerin (İngilizce, İspanyolca, Fransızca, Almanca…) yanında.
 - 🌍 **15 dile çeviri:** Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce, Rusça, Felemenkçe, Lehçe, Ukraynaca, Japonca, Korece, Çince, Arapça.
 - 📋 **İki mod:** Sadece altyazılar ya da menüler dahil ekrandaki bütün yazılar.
+- 🎬 **Akıllı altyazı filtresi:** Ortalı, açık renkli ve kısa süre ekranda kalan yazıları altyazı sayar. Videodaki gazete, tabela, menü ya da kanal adı gibi yazıları çevirmez. Yatay ve dikey (Shorts, Reels, TikTok) videolarda çalışır.
 - 👆 **Oyunu engellemez:** Çeviri katmanı dokunmaları alttaki oyuna geçirir.
 - 🔋 **Pil dostu:** Ekran değişmediğinde okuma yapmaz.
 - 🆓 **Ücretsiz, reklamsız, açık kaynak.**
@@ -75,6 +76,7 @@ PC sürümünde çeviri orijinal altyazının üstüne oturup onu kapatır, çü
 - Android, güvenlik gereği ekran paylaşma iznini her oturumda yeniden ister.
 - Netflix gibi korumalı uygulamalar ve ekran görüntüsünü engelleyen bazı oyunlar siyah görünür, okunamaz.
 - Kiril alfabesi (Rusça vb.) ile yazılmış oyunlar henüz okunamaz. Rusçaya çeviri ise yapılabilir.
+- "Sadece altyazılar" modu beyaz kutu üstüne siyah yazı biçimindeki altyazıları (bazı TikTok tarzları) ve tek kelimelik altyazıları çevirmez. Bunlar için "Bütün yazılar" modunu kullan.
 - Makine çevirisi bazen isimleri ya da deyimleri yanlış çevirebilir.
 
 ## Geliştirme
