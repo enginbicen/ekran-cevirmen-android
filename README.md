@@ -52,10 +52,14 @@ PC sürümünde çeviri orijinal altyazının üstüne oturup onu kapatır, çü
 
 **Google Play:** Yakında.
 
-**Test sürümü (APK):**
+**Test sürümü (APK):** [Releases](https://github.com/enginbicen/ekran-cevirmen-android/releases) sayfasından en son `.apk` dosyasını telefonuna indirip aç. "Bilinmeyen kaynaklardan yükleme" izni istenirse ver.
+
+<details><summary>Alternatif: Actions üzerinden</summary>
+
 1. [Actions](https://github.com/enginbicen/ekran-cevirmen-android/actions) sayfasında en son başarılı derlemeyi aç.
 2. **Artifacts** bölümünden `ekran-cevirmen-test-apk` dosyasını indir ve zip'ten çıkar.
-3. Telefonunda APK'yı aç. "Bilinmeyen kaynaklardan yükleme" izni istenirse ver.
+3. Telefonunda APK'yı aç.
+</details>
 
 ## Kullanım
 
@@ -110,6 +114,6 @@ app/src/main/java/com/enginbicen/ekrancevirmen/
 
 **Why above, not on top of, the original?** Android does not let an app hide its own overlay from screen capture, so covering the original subtitle would also hide the next one from the app. The translation is therefore shown just above it.
 
-**Install:** coming soon to Google Play. Test APKs are available from the latest successful run in [Actions](https://github.com/enginbicen/ekran-cevirmen-android/actions) (artifact `ekran-cevirmen-test-apk`).
+**Install:** coming soon to Google Play. Test APKs: download the latest `.apk` from [Releases](https://github.com/enginbicen/ekran-cevirmen-android/releases).
 
 Developed by **Engin BİÇEN** · [GitHub](https://github.com/enginbicen) · [LinkedIn](https://www.linkedin.com/in/enginbicen/) · [MIT License](LICENSE)

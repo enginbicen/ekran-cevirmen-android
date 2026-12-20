@@ -3,7 +3,6 @@ name: Android derleme
 on:
   push:
     branches: [ main ]
-    tags: [ "v*" ]
   workflow_dispatch:
 
 permissions:
@@ -44,22 +43,27 @@ jobs:
           name: ekran-cevirmen-aab
           path: app/build/outputs/bundle/release/*.aab
 
-      - name: Sürüm dosyasını adlandır
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: cp app/build/outputs/apk/debug/app-debug.apk "ekran-cevirmen-${GITHUB_REF_NAME}.apk"
+      - name: Sürüm numarası
+        if: github.ref == 'refs/heads/main'
+        run: |
+          SURUM=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "SURUM=$SURUM" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/debug/app-debug.apk "ekran-cevirmen-v$SURUM-test.apk"
 
-      - name: GitHub sürümü (Release) yayınla
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Test sürümünü yayınla (GitHub Release)
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          name: "Ekran Çevirmen Android ${{ github.ref_name }}"
+          tag_name: v${{ env.SURUM }}-test
+          target_commitish: ${{ github.sha }}
+          name: "Ekran Çevirmen Android v${{ env.SURUM }} (test)"
           prerelease: true
-          files: ekran-cevirmen-${{ github.ref_name }}.apk
+          files: ekran-cevirmen-v${{ env.SURUM }}-test.apk
           body: |
             🧪 **Test sürümü.** Google Play'e çıkmadan önce denemek için.
 
             **Kurulum:** Aşağıdaki `.apk` dosyasını telefonundan indirip aç. "Bilinmeyen kaynaklardan yükleme" izni istenirse ver.
 
-            **Kullanım:** Uygulamada oyunun dilini ve çeviri dilini seç, *Çeviriyi başlat*'a bas, izinleri ver ve oyununu aç.
+            **Kullanım:** Uygulamada oyunun dilini ve çeviri dilini seç, *Çeviriyi başlat*'a bas, izinleri ver ve oyununu aç. Çeviri, orijinal altyazının hemen üstünde görünür.
 
             🔒 Ekran görüntüleri cihazında işlenir, hiçbir yere gönderilmez ve kaydedilmez. [Gizlilik politikası](https://github.com/enginbicen/ekran-cevirmen-android/blob/main/PRIVACY.md)
