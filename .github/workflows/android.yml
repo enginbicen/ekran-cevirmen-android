@@ -3,7 +3,11 @@ name: Android derleme
 on:
   push:
     branches: [ main ]
+    tags: [ "v*" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -39,3 +43,23 @@ jobs:
         with:
           name: ekran-cevirmen-aab
           path: app/build/outputs/bundle/release/*.aab
+
+      - name: Sürüm dosyasını adlandır
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: cp app/build/outputs/apk/debug/app-debug.apk "ekran-cevirmen-${GITHUB_REF_NAME}.apk"
+
+      - name: GitHub sürümü (Release) yayınla
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Ekran Çevirmen Android ${{ github.ref_name }}"
+          prerelease: true
+          files: ekran-cevirmen-${{ github.ref_name }}.apk
+          body: |
+            🧪 **Test sürümü.** Google Play'e çıkmadan önce denemek için.
+
+            **Kurulum:** Aşağıdaki `.apk` dosyasını telefonundan indirip aç. "Bilinmeyen kaynaklardan yükleme" izni istenirse ver.
+
+            **Kullanım:** Uygulamada oyunun dilini ve çeviri dilini seç, *Çeviriyi başlat*'a bas, izinleri ver ve oyununu aç.
+
+            🔒 Ekran görüntüleri cihazında işlenir, hiçbir yere gönderilmez ve kaydedilmez. [Gizlilik politikası](https://github.com/enginbicen/ekran-cevirmen-android/blob/main/PRIVACY.md)
